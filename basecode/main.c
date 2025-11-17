@@ -4,12 +4,15 @@
 //
 //  Created by Juyeop Kim on 2023/11/05.
 //
-
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
 #include <time.h>
 #include <string.h>
+#include <stdlib.h>
 #include "smm_object.h"
 #include "smm_database.h"
 #include "smm_common.h"
+
 
 #define BOARDFILEPATH "marbleBoardConfig.txt"
 #define FOODFILEPATH "marbleFoodConfig.txt"
@@ -54,7 +57,7 @@ int rolldie(int player)
     return (rand()%MAX_DIE + 1);
 }
 
-
+#if 0
 //action code when a player stays at a node
 void actionNode(int player)
 {
@@ -65,6 +68,7 @@ void actionNode(int player)
             break;
     }
 }
+#endif
 
 
 
@@ -75,6 +79,8 @@ int main(int argc, const char * argv[]) {
     int type;
     int credit;
     int energy;
+    int cnt = 0;
+    int pos = 0;
     
     board_nr = 0;
     food_nr = 0;
@@ -93,15 +99,16 @@ int main(int argc, const char * argv[]) {
     }
     
     printf("Reading board component......\n");
-    while () //read a node parameter set
+    while (fscanf(fp, "%s %i %i %i", name, &type, &credit, &energy) == 4 ) //read a node parameter set 한 줄씩 가져오는 코드, fscanf() 반환값이 4여야 함
     {
         //store the parameter set
+        board_nr = smmObj_genNode(name, type, credit, energy);
     }
     fclose(fp);
     printf("Total number of board nodes : %i\n", board_nr);
     
     
-    
+#if 0
     //2. food card config 
     if ((fp = fopen(FOODFILEPATH,"r")) == NULL)
     {
@@ -116,7 +123,7 @@ int main(int argc, const char * argv[]) {
     }
     fclose(fp);
     printf("Total number of food cards : %i\n", food_nr);
-    
+
     
     
     //3. festival card config 
@@ -146,8 +153,10 @@ int main(int argc, const char * argv[]) {
     generatePlayers();
     */
     
+#endif 
     //3. SM Marble game starts ---------------------------------------------------------------------------------
-    while () //is anybody graduated?
+    /*게임 실질적 play 구현*/
+    while (cnt < 5) //is anybody graduated?
     {
         int die_result;
         
@@ -159,13 +168,15 @@ int main(int argc, const char * argv[]) {
         
         //4-3. go forward
         //goForward();
-
+        pos = (pos + rand() % 6 + 1) % board_nr;
+        printf("node : %s, type : %i (%s)\n", smmObj_getName(pos), smmObj_getType(pos), smmObj_getTypeName(pos));
 		//4-4. take action at the destination node of the board
         //actionNode();
         
         //4-5. next turn
-        
+        cnt++;
     }
-    
+
+    system("PAUSE");
     return 0;
 }
