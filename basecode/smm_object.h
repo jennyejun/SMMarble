@@ -18,6 +18,19 @@
     festival
 */
 
+/*노드 유형(NODETYPE)이 0~6으로 정의*/
+#define SMMNODE_TYPE_LECTURE           0 /*0번이 강의 유형 의미한다*/
+#define SMMNODE_TYPE_RESTAURANT        1
+#define SMMNODE_TYPE_LABORATORY        2
+#define SMMNODE_TYPE_HOME              3
+#define SMMNODE_TYPE_GOTOLAB           4
+#define SMMNODE_TYPE_FOODCHANCE        5
+#define SMMNODE_TYPE_FESTIVAL          6
+
+#define SMMNODE_OBJTYPE_BOARD   0 /*objType에 대해 매크로로 정의*/
+#define SMMNODE_OBJTYPE_GRADE   1
+#define SMMNODE_OBJTYPE_FOOD    2
+#define SMMNODE_OBJTYPE_FEST    3
 
 /* grade :
     A+,
@@ -31,14 +44,26 @@
     C-
 */
 
+#define SMMNODE_MAX_GRADE       9
 
+#define SMMNODE_GRADE_AP        0
+#define SMMNODE_GRADE_A0        1
+#define SMMNODE_GRADE_AM        2
+#define SMMNODE_GRADE_BP        3
+#define SMMNODE_GRADE_B0        4
+#define SMMNODE_GRADE_BM        5
+#define SMMNODE_GRADE_CP        6
+#define SMMNODE_GRADE_C0        7
+#define SMMNODE_GRADE_CM        8
 
 //object generation
-int smmObj_genNode(char* name, int type, int credit, int energy);
+void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade);
 
-char* smmObj_getName(int node_nr);
-int smmObj_getType(int node_nr);
-char* smmObj_getTypeName(int node_nr);
+char* smmObj_getObjectName(void* ptr);
+int smmObj_getObjectType(void* ptr);
+int smmObj_getObjectEnergy(void* ptr);
+char* smmObj_getTypeName(int node_type);
+int smmObj_getObjectCredit(void* ptr);
 
 //member retrieving
 
