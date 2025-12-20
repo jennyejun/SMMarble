@@ -13,9 +13,6 @@
 #define MAX_NODENR      100 /*최대 100개 저장*/
 #define MAX_NODETYPE    7
 
-
-
-
 static char smmObj_nodeName[MAX_NODETYPE][MAX_CHARNAME] = {
     "lecture",
     "restaurant",
@@ -38,13 +35,6 @@ static char smmObj_gradeName[SMMNODE_MAX_GRADE][MAX_CHARNAME] = {
     "C-"
 };
 
-/*
-읽어온 것들 저장하기 위한 배열, 노드의 정보를 배열 형태로 저장
-static char smm_name[MAX_NODENR][MAX_CHARNAME]; 이름 하나가 또 배열 -> 2차원, 하나의 이름은 200자 공간 안에 저장, 이름은 최대 100개 저장
-static int smm_type[MAX_NODENR];
-static int smm_credit[MAX_NODENR];
-static int smm_energy[MAX_NODENR];
-아래 구조체로 대체*/
 
 typedef struct {
     char name[MAX_CHARNAME];
@@ -56,9 +46,7 @@ typedef struct {
 }smmObj_object_t;
 
 
-
 //object generation
-/*노드 생성: main이 텍스트 파일에서 가져온 정보를 위 배열에 저장하는 함수*/
 void* smmObj_genObject(char* name, int objType, int type, int credit, int energy, int grade)
 {
     smmObj_object_t* ptr; /*배열에서 포인터로*/
@@ -73,41 +61,38 @@ void* smmObj_genObject(char* name, int objType, int type, int credit, int energy
     return ((void*)ptr); /*총 몇 개 저장? 만든 포인터 메모리 주소 넘겨줌, void포인터로 반환*/
 }
 
-
-
 //member retrieving
 char* smmObj_getObjectName(void *ptr) { /*몇 번째 칸인지 메모리 주소를 입력 받음*/
     /*저장된 데이터를 외부에서 접근할 수 있게 해주는 함수*/
     smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-    
     return (objPtr->name); /*구조체 접근*/
 }
 
 int smmObj_getObjectType(void* ptr) {
     smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-    
     return (objPtr->type);
 }
 
 int smmObj_getObjectCredit(void* ptr) {
     smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-    
-    return (objPtr->credit);
+    return (objPtr->credit); /*return (smmObj_board[node_nr].credit);*/
 }
 
 int smmObj_getObjectEnergy(void* ptr) {
     smmObj_object_t* objPtr = (smmObj_object_t*)ptr;
-
     return (objPtr->energy);
 }
 
-char* smmObj_getTypeName(int node_type) { /*objType, 앞 함수는 int node_nr을 입력으로 받음(차이점)*/
-    return (smmObj_nodeName[node_type]);
+char* smmObj_getTypeName(void* ptr) { /*objType, 앞 함수는 int node_nr을 입력으로 받음(차이점)*/
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr; /*smmObj_nodeName[MAX_NODETYPE][MAX_CHARNAME]*/
+    return (objPtr->objType); /*smmNodeName[type] -> smmObj_nodeName[node_type]*/
 }
-#if 0
-char* smmObj_getGradeName(smmGrade_e grade) /*grade*/
+
+char* smmObj_getGradeName(void* ptr) /*grade*/
 {
-    return smmGradeName[grade];
+    smmObj_object_t* objPtr = (smmObj_object_t*)ptr; /*smmObj_gradeName[SMMNODE_MAX_GRADE][MAX_CHARNAME]*/
+    
+    return (smmObj_gradeName[objPtr->grade]); /*smmGradeName[grade] -> smmObj_gradeName[grade]*/
 }
-#endif
+
 
