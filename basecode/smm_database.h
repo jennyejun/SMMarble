@@ -11,8 +11,7 @@
 #define LISTNO_NODE             0
 #define LISTNO_FOODCARD         1
 #define LISTNO_FESTCARD         2
-#define LISTNO_OFFSET_GRADE     3 /*각 player의 grade, 3번 list는 0번 player것 저장, 4번은 1번, 5번은 2번...*/
-#define LISTNO_OFFSET_LECNAME   4
+#define LISTNO_OFFSET_GRADE     3 
 
 int smmdb_addTail(int list_nr, void* obj);          //add data to tail
 int smmdb_deleteData(int list_nr, int index);       //delete data
